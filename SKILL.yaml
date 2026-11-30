@@ -1,0 +1,18 @@
+keywords:
+  - entity
+  - attribute
+  - value_obj
+  - method
+  - usecase
+  - dto
+  - interface_adapter
+  - controllers
+  - application
+  - domain
+  - Infrastructure
+
+entity:
+  location: ./src/clean/domain/entity/<entity_name>.py
+  translation: |
+    class <entity_name>:
+        pass

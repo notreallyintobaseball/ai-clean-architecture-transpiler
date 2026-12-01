@@ -67,6 +67,42 @@ attribute:
         class DooDoo(pydantic.BaseModel):
             laa: str
 
+value_obj:
+  description: |
+    immutable object without identity, defined only by its attribute values
+    two value objects with equal attributes are equal
+    inherits from pydantic BaseModel class and is frozen
+    attributes are declared the same way as for an entity
+  location: ./src/clean/domain/value_object/<value_obj_name:snake_case>.py
+  translation: |
+    class <value_obj_name:pascal_case>(pydantic.BaseModel):
+        model_config = pydantic.ConfigDict(frozen=True)
+
+        <attribute_name:snake_case>: <attribute_type>
+  examples:
+    - prompt: value_obj Foo
+      translation: |
+        class Foo(pydantic.BaseModel):
+            model_config = pydantic.ConfigDict(frozen=True)
+    - prompt: |
+        value_obj Money
+          attribute amount float
+          attribute currency str
+      translation: |
+        class Money(pydantic.BaseModel):
+            model_config = pydantic.ConfigDict(frozen=True)
+
+            amount: float
+            currency: str
+    - prompt: |
+        value_obj DooDoo
+          attribute laa str
+      translation: |
+        class DooDoo(pydantic.BaseModel):
+            model_config = pydantic.ConfigDict(frozen=True)
+
+            laa: str
+
 repository_command:
   description: |
     interface class that defines the upsert function

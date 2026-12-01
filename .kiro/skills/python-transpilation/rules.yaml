@@ -67,6 +67,30 @@ attribute:
         class DooDoo(pydantic.BaseModel):
             laa: str
 
+value_obj:
+  description: |
+    immutable object without identity, defined only by its single attribute
+    named value
+  location: ./src/clean/domain/value_object/<value_obj_name:snake_case>.py
+  translation: |
+    class <value_obj_name:pascal_case>(pydantic.BaseModel):
+        value: <attribute_type>
+  examples:
+    - prompt: value_obj Foo int
+      translation: |
+        class Foo(pydantic.BaseModel):
+            value: int
+    - prompt: |
+        value_obj Money float
+      translation: |
+        class Money(pydantic.BaseModel):
+            value: float
+    - prompt: |
+        value_obj DooDoo str
+      translation: |
+        class DooDoo(pydantic.BaseModel):
+            value: str
+
 repository_command:
   description: |
     interface class that defines the upsert function

@@ -117,3 +117,40 @@ repository_command:
             @abstractmethod
             def upsert(self, entity: clean.domain.entities.Bar):
                 pass
+
+repository_query:
+  description: |
+    interface class that defines a single function named research
+    research receives a single parameter, strategy, of the class
+    <entity_name:pascal_case>ResearchStrategy
+  location: ./src/clean/domain/ports/repositories/query/i_<entity_name:snake_case>_query_repository.py
+  translation: |
+    class I<entity_name:pascal_case>QueryRepository(abc.ABC):
+        @abc.abstractmethod
+        def research(self, strategy: <entity_name:pascal_case>ResearchStrategy):
+            pass
+  examples:
+    - prompt: |
+        entity Foo
+          repository_query
+      translation: |
+        class IFooQueryRepository(abc.ABC):
+            @abc.abstractmethod
+            def research(self, strategy: FooResearchStrategy):
+                pass
+    - prompt: |
+        entity Bar
+          repository_query
+      translation: |
+        class IBarQueryRepository(abc.ABC):
+            @abc.abstractmethod
+            def research(self, strategy: BarResearchStrategy):
+                pass
+    - prompt: |
+        entity DooDoo
+          repository_query
+      translation: |
+        class IDooDooQueryRepository(abc.ABC):
+            @abc.abstractmethod
+            def research(self, strategy: DooDooResearchStrategy):
+                pass

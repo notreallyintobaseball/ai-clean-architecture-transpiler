@@ -53,16 +53,43 @@ attribute:
           attribute loo int
       translatation: |
         class Foo(pydantic.BaseModel):
-          bar: int
+            bar: int
     - prompt: |
         entity Bar
           attribute luu float
       translatation: |
         class Bar(pydantic.BaseModel):
-          luu: float
+            luu: float
     - prompt: |
         entity DooDoo
           attribute laa str
       translatation: |
         class DooDoo(pydantic.BaseModel):
-          laa: str
+            laa: str
+
+repository_command:
+  description: |
+    interface class that defines the upsert function
+  location: ./src/clean/domain/ports/repositories/commnad/i_<entity_name:snake_case>_command_repository.py
+  translation:
+    class I<entity_name:pascal_case>CommandRepository(abc.ABC):
+        @abstractmethod
+        def upsert(self, entity: <entity_name:pascal_case>):
+            pass
+  examples:
+    - prompt: |
+        entity Foo
+          repository_command
+      transalation: |
+        class IFooCommandRepository(abc.ABC):
+            @abstractmethod
+            def upsert(self, entity: clean.domain.entities.Foo):
+                pass
+    - prompt: |
+        entity Bar
+          repository_command
+      transalation: |
+        class IBarCommandRepository(abc.ABC):
+            @abstractmethod
+            def upsert(self, entity: clean.domain.entities.Bar):
+                pass

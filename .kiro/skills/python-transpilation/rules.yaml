@@ -134,22 +134,22 @@ repository_query:
           repository_query
       translation: |
         class IFooQueryRepository(abc.ABC):
-            @abc.abstractmethod
-            def research(self, strategy: FooResearchStrategy):
+            @abstractmethod
+            def research(self, strategy: FooResearchStrategy) -> list[clean.domain.entities.Foo]:
                 pass
     - prompt: |
         entity Bar
           repository_query
       translation: |
         class IBarQueryRepository(abc.ABC):
-            @abc.abstractmethod
-            def research(self, strategy: BarResearchStrategy):
+            @abstractmethod
+            def research(self, strategy: BarResearchStrategy) -> list[clean.domain.entities.Bar]:
                 pass
     - prompt: |
         entity DooDoo
           repository_query
       translation: |
         class IDooDooQueryRepository(abc.ABC):
-            @abc.abstractmethod
-            def research(self, strategy: DooDooResearchStrategy):
+            @abstractmethod
+            def research(self, strategy: DooDooResearchStrategy) -> list[clean.domain.entities.DooDoo]:
                 pass

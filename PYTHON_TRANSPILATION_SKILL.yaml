@@ -1,0 +1,68 @@
+packages:
+  - pydantic latest
+
+keywords:
+  - entity
+  - attribute
+  - value_obj
+  - method
+  - usecase
+  - dto
+  - interface_adapter
+  - controllers
+  - application
+  - domain
+  - infrastructure
+
+domain:
+  description: |
+    location for entities, value objects, repository ports
+  location: ./src/clean/domain/
+
+entity:
+  description: |
+    class without external depedencies
+    inherits from pydantic BaseModel class
+  location: ./src/clean/domain/entity/<entity_name>.py
+  translation: |
+    class <entity_name:pascal_case>:
+        pass
+  examples:
+    - prompt: entity Foo
+      translatation: |
+        class Foo(pydantic.BaseModel):
+          pass
+    - prompt: entity Bar
+      translatation: |
+        class Bar(pydantic.BaseModel):
+          pass
+    - prompt: entity DooDoo
+      translatation: |
+        class DooDoo(pydantic.BaseModel):
+          pass
+
+attribute:
+  description: |
+    attributes holding values and states from an entity
+  translation: |
+    class <entity_name:pascal_case>(pydantic.BaseModel):
+        <attribute_name:snake_case>: <attribute_type>
+  examples:
+    - prompt: |
+        entity Foo
+          attribute loo int
+      translatation: |
+        class Foo(pydantic.BaseModel):
+          bar: int
+    - prompt: |
+        entity Bar
+          attribute luu float
+      translatation: |
+        class Bar(pydantic.BaseModel):
+          luu: float
+    - prompt: |
+        entity DooDoo
+          attribute laa str
+      translatation: |
+        class DooDoo(pydantic.BaseModel):
+          laa: str

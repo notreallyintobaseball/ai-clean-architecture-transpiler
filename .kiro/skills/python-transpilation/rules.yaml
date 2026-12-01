@@ -121,13 +121,12 @@ repository_command:
 repository_query:
   description: |
     interface class that defines a single function named research
-    research receives a single parameter, strategy, of the class
-    <entity_name:pascal_case>ResearchStrategy
+    that uses strategy pattern to decide all to research the entities
   location: ./src/clean/domain/ports/repositories/query/i_<entity_name:snake_case>_query_repository.py
   translation: |
     class I<entity_name:pascal_case>QueryRepository(abc.ABC):
-        @abc.abstractmethod
-        def research(self, strategy: <entity_name:pascal_case>ResearchStrategy):
+        @abstractmethod
+        def research(self, strategy: <entity_name:pascal_case>ResearchStrategy) -> list[<entity_name:pascal_case>]:
             pass
   examples:
     - prompt: |

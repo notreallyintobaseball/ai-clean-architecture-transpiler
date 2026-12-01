@@ -95,7 +95,7 @@ repository_command:
   description: |
     interface class that defines the upsert function
   location: ./src/clean/domain/ports/repositories/commnad/i_<entity_name:snake_case>_command_repository.py
-  translation:
+  translation: |
     class I<entity_name:pascal_case>CommandRepository(abc.ABC):
         @abstractmethod
         def upsert(self, entity: <entity_name:pascal_case>):
